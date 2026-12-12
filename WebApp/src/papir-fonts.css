@@ -1,0 +1,32 @@
+/* Papir theme fonts — local files in src/assets/fonts/ (offline-first).
+   Lato (SIL OFL 1.1, (c) tyPoland Lukasz Dziedzic) — body text.
+   EB Garamond (SIL OFL 1.1, (c) The EB Garamond Project Authors) — headings.
+   Subsets: Latin, Latin Extended, Vietnamese. */
+@font-face {
+  font-family: "Lato";
+  src: url("./assets/fonts/lato-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("./assets/fonts/lato-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("./assets/fonts/garamond-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("./assets/fonts/garamond-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

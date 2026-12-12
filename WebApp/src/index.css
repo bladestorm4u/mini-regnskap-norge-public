@@ -1,0 +1,700 @@
+@import "tailwindcss";
+@import "./papir-fonts.css";
+
+@theme {
+  --font-sans:
+    "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  /* Semantic Theme Tokens */
+  --color-app-base: var(--app-base);
+  --color-app-sidebar: var(--app-sidebar);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-subtle: var(--app-surface-subtle);
+  --color-app-card: var(--app-card);
+  --color-app-card-hover: var(--app-card-hover);
+  --color-app-thin: var(--app-thin);
+  --color-app-border: var(--app-border);
+  --color-app-border-hover: var(--app-border-hover);
+  --color-app-main: var(--app-main);
+  --color-app-subtext: var(--app-subtext);
+  --color-app-muted: var(--app-muted);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-hover: var(--app-accent-hover);
+  --color-app-accent-text: var(--app-accent-text);
+  --color-app-accent-glow: var(--app-accent-glow);
+  --color-app-danger: var(--app-danger);
+  --color-app-success: var(--app-success);
+  --color-app-warning: var(--app-warning);
+  --color-surface: var(--app-surface);
+}
+
+/* ==========================================================================
+   THEME SPECIFICATIONS
+   ========================================================================== */
+
+/* Theme C: "Standard" (Clean Enterprise Slate - Default) - LIGHT MODE */
+:root,
+[data-theme="standard"],
+[data-theme="light"],
+[data-mode="light"] {
+  color-scheme: light;
+  --color-surface: #ffffff;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-600: #047857;
+  --color-emerald-700: #047857;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-600: #be123c;
+  --color-rose-700: #be123c;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-600: #b45309;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+
+  /* App semantic tokens mapped to standard light palette */
+  --app-base: #f8fafc;
+  --app-sidebar: #ffffff;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #f1f5f9;
+  --app-card: #ffffff;
+  --app-card-hover: #f8fafc;
+  --app-thin: #e2e8f0;
+  --app-border: #cbd5e1;
+  --app-border-hover: #94a3b8;
+  --app-main: #0f172a;
+  --app-subtext: #475569;
+  --app-muted: #5b6b80;
+  --app-accent: #2563eb;
+  --app-accent-hover: #1d4ed8;
+  --app-accent-text: #ffffff;
+  --app-accent-glow: 0 0 16px -2px rgba(37, 99, 235, 0.25);
+  --app-danger: #be123c;
+  --app-success: #047857;
+  --app-warning: #b45309;
+  --app-backdrop: rgba(15, 23, 42, 0.4);
+}
+
+/* Theme C: "Standard" - DARK MODE (Exact 100% original palette from commit 3cbe079) */
+:root[data-theme="dark"],
+[data-theme="standard"][data-mode="dark"],
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --color-surface: #182230;
+  --color-slate-50: #101722;
+  --color-slate-100: #202d3e;
+  --color-slate-200: #344256;
+  --color-slate-300: #53647c;
+  --color-slate-400: #99abc2;
+  --color-slate-500: #aabbd1;
+  --color-slate-600: #c1cee0;
+  --color-slate-700: #d6e0ed;
+  --color-slate-800: #e4ecf6;
+  --color-slate-900: #f1f5fb;
+  --color-blue-50: #142c4c;
+  --color-blue-100: #1b385f;
+  --color-emerald-50: #113a30;
+  --color-emerald-100: #174f41;
+  --color-emerald-600: #46d5ad;
+  --color-emerald-700: #6ee7b7;
+  --color-rose-50: #421f30;
+  --color-rose-100: #5a253c;
+  --color-rose-200: #6b2a3f;
+  --color-rose-300: #93425a;
+  --color-rose-500: #f2a0ae;
+  --color-rose-600: #fda4af;
+  --color-rose-700: #fecdd3;
+  --color-rose-800: #ffdfe5;
+  --color-rose-900: #fff0f3;
+  --color-amber-50: #392c17;
+  --color-amber-100: #4b3819;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+
+  /* App semantic tokens mapped to standard dark palette */
+  --app-base: #101722;
+  --app-sidebar: #182230;
+  --app-surface: #182230;
+  --app-surface-subtle: #202d3e;
+  --app-card: #182230;
+  --app-card-hover: #202d3e;
+  --app-thin: #344256;
+  --app-border: #53647c;
+  --app-border-hover: #99abc2;
+  --app-main: #f1f5fb;
+  --app-subtext: #aabbd1;
+  --app-muted: #99abc2;
+  --app-accent: #3b82f6;
+  --app-accent-hover: #60a5fa;
+  --app-accent-text: #0f172a;
+  --app-accent-glow: 0 0 16px -2px rgba(59, 130, 246, 0.35);
+  --app-danger: #fda4af;
+  --app-success: #46d5ad;
+  --app-warning: #fbbf24;
+  --app-backdrop: rgba(16, 23, 34, 0.7);
+}
+
+:root[data-theme="dark"] .text-blue-600,
+:root[data-theme="dark"] .text-blue-700,
+[data-theme="standard"][data-mode="dark"] .text-blue-600,
+[data-theme="standard"][data-mode="dark"] .text-blue-700 { color: #8bb5ff; }
+
+:root[data-theme="dark"] .text-blue-800,
+[data-theme="standard"][data-mode="dark"] .text-blue-800 { color: #a8c7ff; }
+
+:root[data-theme="dark"] .text-blue-900,
+[data-theme="standard"][data-mode="dark"] .text-blue-900 { color: #c7dcff; }
+
+/* Ensure dark:text-slate-* utility classes produce high-contrast text in dark mode */
+:root[data-theme="dark"] .dark\:text-slate-100,
+[data-mode="dark"] .dark\:text-slate-100 { color: #f8fafc !important; }
+:root[data-theme="dark"] .dark\:text-slate-200,
+[data-mode="dark"] .dark\:text-slate-200 { color: #f1f5f9 !important; }
+:root[data-theme="dark"] .dark\:text-slate-300,
+[data-mode="dark"] .dark\:text-slate-300 { color: #e2e8f0 !important; }
+:root[data-theme="dark"] .dark\:text-slate-400,
+[data-mode="dark"] .dark\:text-slate-400 { color: #cbd5e1 !important; }
+
+:root[data-theme="dark"] ::selection,
+[data-theme="standard"][data-mode="dark"] ::selection { background: #264570; color: #ffffff; }
+
+/* Theme P: "Papir" (Warm Ledger) - LIGHT MODE */
+[data-theme="papir"] {
+  color-scheme: light;
+  /* Slightly larger UI scale for ledger work — easier on the eyes */
+  zoom: 1.07;
+  --color-surface: #fffdf8;
+  --color-slate-50: #faf7f1;
+  --color-slate-100: #f3ecdf;
+  --color-slate-200: #e8ddc6;
+  --color-slate-300: #d8c9a8;
+  --color-slate-400: #ae9b74;
+  --color-slate-500: #7a6547;
+  --color-slate-600: #65553d;
+  --color-slate-700: #4a3f2e;
+  --color-slate-800: #292524;
+  --color-slate-900: #1c1917;
+  --color-blue-50: #fbf3e2;
+  --color-blue-100: #f5e3c0;
+  --color-blue-600: #92400e;
+  --color-blue-700: #78350f;
+  --color-blue-200: #edd5a3;
+  --color-blue-300: #e0be78;
+  --color-blue-400: #c98f3d;
+  --color-blue-500: #b06a1b;
+  --color-blue-800: #5f2d0c;
+  --color-blue-900: #4a240a;
+  --color-blue-950: #331806;
+  --color-emerald-50: #f6f7ea;
+  --color-emerald-100: #e9edcb;
+  --color-emerald-600: #3f6212;
+  --color-emerald-700: #365314;
+  --color-emerald-200: #dde3bc;
+  --color-emerald-300: #c3cf92;
+  --color-emerald-500: #5f7a1e;
+  --color-emerald-800: #2e4a10;
+  --color-emerald-900: #243a0d;
+  --color-rose-50: #fbf0ee;
+  --color-rose-100: #f6dcd6;
+  --color-rose-600: #b91c1c;
+  --color-rose-700: #991b1b;
+  --color-rose-200: #f0c6be;
+  --color-rose-300: #e59a8e;
+  --color-rose-500: #c93a2e;
+  --color-rose-800: #7f1d1d;
+  --color-rose-900: #641717;
+  --color-amber-50: #fdf3e7;
+  --color-amber-100: #fae3c8;
+  --color-amber-600: #c2410c;
+  --color-amber-700: #9a3412;
+  --color-amber-800: #7c2d12;
+  --color-amber-900: #431407;
+  --color-amber-200: #f5d3a8;
+  --color-amber-300: #eebb7e;
+  --color-amber-400: #e07b39;
+  --color-amber-500: #cc520f;
+  --color-amber-950: #2a0e02;
+
+  /* App semantic tokens mapped to the warm ledger palette */
+  --app-base: #faf6ef;
+  --app-sidebar: #fffdf8;
+  --app-surface: #fffdf8;
+  --app-surface-subtle: #f3ecdf;
+  --app-card: #fffdf8;
+  --app-card-hover: #faf3e6;
+  --app-thin: #eae0cc;
+  --app-border: #d8c9a8;
+  --app-border-hover: #b09a68;
+  --app-main: #292524;
+  --app-subtext: #6b5d4f;
+  --app-muted: #77664f;
+  --app-accent: #92400e;
+  --app-accent-hover: #78350f;
+  --app-accent-text: #ffffff;
+  --app-accent-glow: 0 0 16px -2px rgba(146, 64, 14, 0.22);
+  --app-danger: #b91c1c;
+  --app-success: #3f6212;
+  --app-warning: #9a3412;
+  --app-backdrop: rgba(41, 37, 36, 0.4);
+
+  /* Papir typography: Lato for UI text (EB Garamond headings below) */
+  --font-sans:
+    "Lato", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-family:
+    "Lato", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+/* Theme P: "Papir" - DARK MODE (warm evening ledger) */
+[data-theme="papir"][data-mode="dark"] {
+  color-scheme: dark;
+  --color-surface: #1f1a15;
+  --color-slate-50: #171310;
+  --color-slate-100: #292219;
+  --color-slate-200: #3a2e1e;
+  --color-slate-300: #5c4a30;
+  --color-slate-400: #9c8b71;
+  --color-slate-500: #c9bba3;
+  --color-slate-600: #d8ccb4;
+  --color-slate-700: #e7dcc6;
+  --color-slate-800: #f0e8d8;
+  --color-slate-900: #f5efe4;
+  --color-blue-50: #2c200e;
+  --color-blue-100: #3e2c13;
+  --color-blue-600: #f2b544;
+  --color-blue-700: #ffc966;
+  --color-blue-200: #57431f;
+  --color-blue-300: #77592a;
+  --color-blue-400: #c9922f;
+  --color-blue-500: #e3a82b;
+  --color-blue-800: #ffd98a;
+  --color-blue-900: #ffe9bc;
+  --color-blue-950: #fff6e0;
+  --color-emerald-50: #232a12;
+  --color-emerald-100: #2e3a16;
+  --color-emerald-600: #b5c267;
+  --color-emerald-700: #cbd98f;
+  --color-emerald-200: #46521f;
+  --color-emerald-300: #5f7029;
+  --color-emerald-500: #9db356;
+  --color-emerald-800: #dce8ac;
+  --color-emerald-900: #eff5ce;
+  --color-rose-50: #331b18;
+  --color-rose-100: #47241f;
+  --color-rose-600: #f5a08e;
+  --color-rose-700: #fbc4b5;
+  --color-rose-200: #5f2e28;
+  --color-rose-300: #7c3b33;
+  --color-rose-500: #e57a64;
+  --color-rose-800: #fcd8ce;
+  --color-rose-900: #fee9e3;
+  --color-amber-50: #2e1f0e;
+  --color-amber-100: #3f2a12;
+  --color-amber-600: #fb923c;
+  --color-amber-700: #fdba74;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-amber-200: #5c3d16;
+  --color-amber-300: #7d5320;
+  --color-amber-400: #f5a83d;
+  --color-amber-500: #f2a93b;
+  --color-amber-950: #fff7e0;
+
+  /* App semantic tokens mapped to the warm dark palette */
+  --app-base: #171310;
+  --app-sidebar: #1f1a15;
+  --app-surface: #1f1a15;
+  --app-surface-subtle: #292219;
+  --app-card: #1f1a15;
+  --app-card-hover: #292219;
+  --app-thin: #33291d;
+  --app-border: #453723;
+  --app-border-hover: #71603f;
+  --app-main: #f5efe4;
+  --app-subtext: #c9bba3;
+  --app-muted: #9c8b71;
+  --app-accent: #f2b544;
+  --app-accent-hover: #ffc966;
+  --app-accent-text: #2a1d05;
+  --app-accent-glow: 0 0 16px -2px rgba(242, 181, 68, 0.25);
+  --app-danger: #fca5a5;
+  --app-success: #b5c267;
+  --app-warning: #fb923c;
+  --app-backdrop: rgba(12, 9, 6, 0.7);
+
+  --font-sans:
+    "Lato", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-family:
+    "Lato", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+/* Papir headings use EB Garamond for the ledger feel */
+[data-theme="papir"] h1,
+[data-theme="papir"] h2,
+[data-theme="papir"] h3 {
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.01em;
+}
+
+[data-theme="papir"] ::selection {
+  background: #f5e3c0;
+  color: #292524;
+}
+[data-theme="papir"][data-mode="dark"] ::selection {
+  background: #453723;
+  color: #f5efe4;
+}
+
+/* System Dark Mode fallback via @media query for Standard theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]),
+  [data-theme="standard"]:not([data-mode="light"]) {
+    color-scheme: dark;
+    --color-surface: #182230;
+    --color-slate-50: #101722;
+    --color-slate-100: #202d3e;
+    --color-slate-200: #344256;
+    --color-slate-300: #53647c;
+    --color-slate-400: #99abc2;
+    --color-slate-500: #aabbd1;
+    --color-slate-600: #c1cee0;
+    --color-slate-700: #d6e0ed;
+    --color-slate-800: #e4ecf6;
+    --color-slate-900: #f1f5fb;
+    --color-blue-50: #142c4c;
+    --color-blue-100: #1b385f;
+    --color-emerald-50: #113a30;
+    --color-emerald-100: #174f41;
+    --color-emerald-600: #46d5ad;
+    --color-emerald-700: #6ee7b7;
+    --color-rose-50: #421f30;
+    --color-rose-100: #5a253c;
+    --color-rose-200: #6b2a3f;
+    --color-rose-300: #93425a;
+    --color-rose-500: #f2a0ae;
+    --color-rose-600: #fda4af;
+    --color-rose-700: #fecdd3;
+    --color-rose-800: #ffdfe5;
+    --color-rose-900: #fff0f3;
+    --color-amber-50: #392c17;
+    --color-amber-100: #4b3819;
+    --color-amber-600: #fbbf24;
+    --color-amber-700: #fcd34d;
+    --color-amber-800: #fde68a;
+    --color-amber-900: #fef3c7;
+
+    --app-base: #101722;
+    --app-sidebar: #182230;
+    --app-surface: #182230;
+    --app-surface-subtle: #202d3e;
+    --app-card: #182230;
+    --app-card-hover: #202d3e;
+    --app-thin: #344256;
+    --app-border: #53647c;
+    --app-border-hover: #99abc2;
+    --app-main: #f1f5fb;
+    --app-subtext: #aabbd1;
+    --app-muted: #99abc2;
+    --app-accent: #3b82f6;
+    --app-accent-hover: #60a5fa;
+    --app-accent-text: #0f172a;
+    --app-accent-glow: 0 0 16px -2px rgba(59, 130, 246, 0.35);
+    --app-danger: #fda4af;
+    --app-success: #46d5ad;
+    --app-warning: #fbbf24;
+    --app-backdrop: rgba(16, 23, 34, 0.7);
+  }
+
+  :root:not([data-mode="light"]) .text-blue-600,
+  :root:not([data-mode="light"]) .text-blue-700,
+  [data-theme="standard"]:not([data-mode="light"]) .text-blue-600,
+  [data-theme="standard"]:not([data-mode="light"]) .text-blue-700 { color: #8bb5ff; }
+
+  :root:not([data-mode="light"]) .text-blue-800,
+  [data-theme="standard"]:not([data-mode="light"]) .text-blue-800 { color: #a8c7ff; }
+
+  :root:not([data-mode="light"]) .text-blue-900,
+  [data-theme="standard"]:not([data-mode="light"]) .text-blue-900 { color: #c7dcff; }
+
+  :root:not([data-mode="light"]) ::selection,
+  [data-theme="standard"]:not([data-mode="light"]) ::selection { background: #264570; color: #ffffff; }
+}
+
+/* System Dark Mode fallback for Papir theme */
+@media (prefers-color-scheme: dark) {
+  [data-theme="papir"]:not([data-mode="light"]) {
+    color-scheme: dark;
+    --color-surface: #1f1a15;
+    --color-slate-50: #171310;
+    --color-slate-100: #292219;
+    --color-slate-200: #3a2e1e;
+    --color-slate-300: #5c4a30;
+    --color-slate-400: #9c8b71;
+    --color-slate-500: #c9bba3;
+    --color-slate-600: #d8ccb4;
+    --color-slate-700: #e7dcc6;
+    --color-slate-800: #f0e8d8;
+    --color-slate-900: #f5efe4;
+    --color-blue-50: #2c200e;
+    --color-blue-100: #3e2c13;
+    --color-blue-600: #f2b544;
+    --color-blue-700: #ffc966;
+    --color-emerald-50: #232a12;
+    --color-emerald-100: #2e3a16;
+    --color-emerald-600: #b5c267;
+    --color-emerald-700: #cbd98f;
+    --color-rose-50: #331b18;
+    --color-rose-100: #47241f;
+    --color-rose-600: #f5a08e;
+    --color-rose-700: #fbc4b5;
+    --color-amber-50: #2e1f0e;
+    --color-amber-100: #3f2a12;
+    --color-amber-600: #fb923c;
+    --color-amber-700: #fdba74;
+    --color-amber-800: #fde68a;
+    --color-amber-900: #fef3c7;
+
+    --app-base: #171310;
+    --app-sidebar: #1f1a15;
+    --app-surface: #1f1a15;
+    --app-surface-subtle: #292219;
+    --app-card: #1f1a15;
+    --app-card-hover: #292219;
+    --app-thin: #33291d;
+    --app-border: #453723;
+    --app-border-hover: #71603f;
+    --app-main: #f5efe4;
+    --app-subtext: #c9bba3;
+    --app-muted: #9c8b71;
+    --app-accent: #f2b544;
+    --app-accent-hover: #ffc966;
+    --app-accent-text: #2a1d05;
+    --app-accent-glow: 0 0 16px -2px rgba(242, 181, 68, 0.25);
+    --app-danger: #fca5a5;
+    --app-success: #b5c267;
+    --app-warning: #fb923c;
+    --app-backdrop: rgba(12, 9, 6, 0.7);
+  }
+
+  [data-theme="papir"]:not([data-mode="light"]) ::selection {
+    background: #453723;
+    color: #f5efe4;
+  }
+}
+
+/* Papir component fixes: hardcoded colors and inverted-scale traps.
+   The profit chart paints its line with fixed blue hex values
+   (SVG presentation attributes), and a few components pair the
+   darkest slate token with white text — under the dark inverted
+   scale that token becomes cream, so the chart tooltip, the gold
+   primary buttons and the modal scrims need explicit corrections. */
+[data-theme="papir"] svg path[stroke="#3b82f6"],
+[data-theme="papir"] svg circle[stroke="#3b82f6"] {
+  stroke: var(--app-accent);
+}
+[data-theme="papir"] svg line[stroke="#93c5fd"] {
+  stroke: var(--app-accent);
+  opacity: 0.55;
+}
+[data-theme="papir"] svg stop {
+  stop-color: var(--app-accent);
+}
+[data-theme="papir"][data-mode="dark"] .bg-slate-900 {
+  background-color: #292524;
+}
+[data-theme="papir"][data-mode="dark"] .bg-slate-900 .text-slate-300 {
+  color: #d8c9a8;
+}
+[data-theme="papir"][data-mode="dark"] .bg-slate-900\/30 {
+  background-color: rgba(12, 9, 6, 0.55);
+}
+[data-theme="papir"][data-mode="dark"] .bg-blue-600.text-white,
+[data-theme="papir"][data-mode="dark"] .bg-slate-500.text-white {
+  color: #2a1d05;
+}
+[data-theme="papir"][data-mode="dark"] .bg-rose-600.text-white {
+  color: #4c1d10;
+}
+
+/* Muted-text legibility (design audit 2026-10-30): components use the
+   slate-400 utility as their de-facto muted text colour, but as a raw
+   scale step it is too light for text on light surfaces (about
+   2.6:1). Bind it to the app muted token, which is contrast-checked
+   per theme. In both dark themes slate-400 already equals the muted
+   token, so this changes nothing there. */
+:root .text-slate-400,
+[data-theme] .text-slate-400 {
+  color: var(--app-muted);
+}
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  height: 100%;
+  background-color: var(--app-base);
+  color: var(--app-main);
+}
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled),
+a {
+  cursor: pointer;
+}
+/* Use the workspace's typography and spacing instead of macOS's small native
+   popup bezel. A single rule keeps all form selectors consistent in WebKit. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 10px 36px 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 6.25 3.5 3.5 3.5-3.5' stroke='%238595ab' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+select.select-compact {
+  min-height: 32px;
+  padding: 4px 28px 4px 8px;
+  font-size: 13px;
+  line-height: 24px;
+  background-position: right 6px center;
+}
+select:disabled { opacity: 0.65; cursor: default; }
+.invoice-line-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.invoice-line-bottom {
+  grid-template-columns: minmax(0, 1fr);
+}
+.invoice-line-number-input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.invoice-line-number-input::-webkit-inner-spin-button,
+.invoice-line-number-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+@container (min-width: 480px) {
+  .invoice-line-fields {
+    grid-template-columns: minmax(80px, 0.75fr) minmax(120px, 1.4fr) minmax(95px, 0.85fr) minmax(120px, 1fr);
+  }
+  .invoice-line-bottom {
+    grid-template-columns: minmax(0, 1fr) minmax(105px, auto);
+  }
+}
+.invoice-line-editor { container-type: inline-size; }
+.dashboard-sidebar { width: min(var(--sidebar-width, 296px), calc(100vw - 48px)); }
+.sidebar-resize-handle {
+  position: absolute;
+  top: 0; bottom: 0; right: -5px;
+  width: 10px;
+  z-index: 60;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.sidebar-resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 4px;
+  width: 2px;
+  background: transparent;
+}
+.sidebar-resize-handle:hover::after,
+.sidebar-resize-handle:focus-visible::after,
+.sidebar-resizing .sidebar-resize-handle::after { background: var(--app-accent, #3b82f6); }
+.sidebar-resizing, .sidebar-resizing * { cursor: col-resize !important; user-select: none !important; }
+
+/* Sidebar icon rail: when collapsed on desktop the sidebar stays visible as
+   a 68px rail of centred icons; labels, group headers, badges, submenus and
+   the footer selects are hidden (tooltips carry the names). Mobile drawer
+   rendering is unaffected. */
+@media (min-width: 1024px) {
+  .dashboard-sidebar.sidebar-rail { width: 68px; }
+  .dashboard-sidebar.sidebar-rail .rail-hide { display: none; }
+  .dashboard-sidebar.sidebar-rail .rail-head { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .dashboard-sidebar.sidebar-rail .rail-head-btn { justify-content: center; }
+  .dashboard-sidebar.sidebar-rail .rail-nav { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .dashboard-sidebar.sidebar-rail .rail-nav > div + div { margin-top: 1.25rem; }
+  .dashboard-sidebar.sidebar-rail .rail-item-btn { justify-content: center; padding-left: 0; padding-right: 0; }
+  .dashboard-sidebar.sidebar-rail .rail-foot { padding-left: 0.5rem; padding-right: 0.5rem; }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-border, #3f3f46) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Papir zoom compensation: the theme scales the UI with `zoom: 1.07` on the
+   root element, which also scales the dashboard's 100dvh height to 107% of
+   the window — the sidebar footer (settings) sank below the fold and the
+   page had to be scrolled to reach it. Shrinking the root height by the
+   same factor makes the rendered height exactly 100% of the window, so the
+   footer stays pinned at the bottom edge at any window size. */
+[data-theme="papir"] .dashboard-root {
+  height: calc(100dvh / 1.07);
+}
+
+/* Papir zoom compensation (width): the shared `min-width: 320px` floor on
+   html/body/#root is scaled by the same zoom, so in a 320px-wide window the
+   root rendered at 342px and the page overflowed horizontally by 22px.
+   Dividing the floor by the zoom keeps the no-overflow guarantee at exactly
+   320 window pixels, matching the Standard theme. */
+[data-theme="papir"],
+[data-theme="papir"] body,
+[data-theme="papir"] #root {
+  min-width: calc(320px / 1.07);
+}
